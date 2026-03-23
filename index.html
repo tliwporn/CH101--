@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบอุณหพลศาสตร์เชิงเคมี — CH101</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0d2137; --navy-mid:#1a3a5c;
+    --gold:#c9a227; --gold-lt:#f0d060;
+    --bg:#f2f5f9; --card:#fff; --border:#dde3ec;
+    --text:#1c2b3a; --muted:#6b7e95;
+    --c1:#1e6ea6; --c1-bg:#e6f2fb;
+    --c2:#7b3fa0; --c2-bg:#f5eefe;
+    --c3:#b84a1a; --c3-bg:#fdf0eb;
+    --c4:#1b7a40; --c4-bg:#e6f7ed;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+  .hd{background:linear-gradient(140deg,#0b1d30 0%,#1b3a5e 60%,#1a5260 100%);color:white;position:relative;overflow:hidden;}
+  .hd::before{content:'';position:absolute;top:-50px;right:-50px;width:240px;height:240px;border-radius:50%;background:rgba(201,162,39,.13);}
+  .hd::after{content:'';position:absolute;bottom:-40px;left:80px;width:160px;height:160px;border-radius:50%;background:rgba(30,138,92,.13);}
+  .hd-in{max-width:880px;margin:0 auto;padding:34px 22px 26px;position:relative;z-index:1;}
+  .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:.72rem;letter-spacing:.12em;padding:4px 12px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;}
+  .hd-in h1{font-size:1.65rem;font-weight:700;line-height:1.3;margin-bottom:5px;}
+  .hd-in p{color:rgba(255,255,255,.6);font-size:.88rem;}
+  .pills{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:4px 13px;font-size:.8rem;}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+  .wrap{max-width:880px;margin:0 auto;padding:26px 18px 60px;}
+
+  .sc{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:24px 28px;margin-bottom:26px;box-shadow:0 2px 14px rgba(13,33,55,.07);}
+  .sc h2{font-size:.98rem;font-weight:600;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .sc h2::before{content:'';display:inline-block;width:4px;height:18px;background:var(--gold);border-radius:2px;}
+  .fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fg label{display:block;font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;}
+  .fg input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-family:'Sarabun',sans-serif;font-size:.93rem;color:var(--text);background:#fafbfc;transition:border-color .2s;}
+  .fg input:focus{outline:none;border-color:var(--navy-mid);background:white;}
+
+  .sh{display:flex;align-items:center;gap:12px;margin:30px 0 14px;}
+  .sb{font-size:.74rem;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;}
+  .b1{background:var(--c1-bg);color:var(--c1);}
+  .b2{background:var(--c2-bg);color:var(--c2);}
+  .b3{background:var(--c3-bg);color:var(--c3);}
+  .b4{background:var(--c4-bg);color:var(--c4);}
+  .sl{flex:1;height:1px;background:var(--border);}
+  .sc2{font-size:.77rem;color:var(--muted);font-weight:500;white-space:nowrap;}
+
+  .qc{background:var(--card);border-radius:12px;border:1.5px solid var(--border);margin-bottom:12px;overflow:hidden;box-shadow:0 1px 6px rgba(13,33,55,.05);transition:border-color .2s;}
+  .qc:hover{border-color:#b0bdd0;}
+  .qh{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 12px;}
+  .qn{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:white;}
+  .n1{background:var(--c1);} .n2{background:var(--c2);} .n3{background:var(--c3);} .n4{background:var(--c4);}
+  .qt{font-size:.93rem;line-height:1.78;color:var(--text);font-weight:500;flex:1;}
+  .qt strong{color:var(--navy);}
+  .qf{font-family:'IBM Plex Sans Thai',monospace;background:#f0f3f7;border-radius:6px;padding:8px 14px;margin:6px 20px 0;font-size:.86rem;color:var(--navy);border-left:3px solid var(--gold);line-height:1.9;}
+  .qo{padding:8px 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .ol{display:flex;align-items:flex-start;gap:9px;padding:9px 13px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;transition:all .15s;font-size:.86rem;line-height:1.55;background:#fafbfc;}
+  .ol:hover{border-color:#90a8c4;background:#f0f6ff;}
+  .ol input{margin-top:2px;flex-shrink:0;accent-color:var(--navy-mid);}
+  .otr{font-weight:700;font-size:.8rem;color:var(--muted);flex-shrink:0;}
+  .fb{margin:0 20px 14px;padding:9px 13px;border-radius:6px;font-size:.83rem;line-height:1.65;display:none;}
+  .fok{background:#eafaf1;border-left:3px solid #27ae60;color:#155a30;}
+  .fno{background:#fdecea;border-left:3px solid #c0392b;color:#6b1a1a;}
+  .ol.hc{border-color:#27ae60;background:#d5f5e3;font-weight:600;}
+  .ol.hw{border-color:#c0392b;background:#fdecea;}
+  .qc.wc{border-color:#27ae60;}
+  .qc.ww{border-color:#c0392b;}
+
+  .sw{margin-top:34px;text-align:center;}
+  .bts{display:inline-block;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);color:white;border:none;padding:15px 54px;font-family:'Sarabun',sans-serif;font-size:1.03rem;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 4px 20px rgba(13,33,55,.25);transition:transform .15s,box-shadow .15s;letter-spacing:.03em;}
+  .bts:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(13,33,55,.35);}
+  .bts:disabled{opacity:.5;cursor:default;transform:none;}
+
+  #res{display:none;}
+  .rb{background:linear-gradient(140deg,var(--navy) 0%,var(--navy-mid) 100%);border-radius:16px;padding:34px 28px;text-align:center;color:white;margin-bottom:24px;position:relative;overflow:hidden;}
+  .rb::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:rgba(201,162,39,.15);border-radius:50%;}
+  .rn{font-size:.87rem;color:rgba(255,255,255,.6);margin-bottom:3px;}
+  .rs{font-size:4rem;font-weight:700;color:var(--gold-lt);line-height:1;margin:10px 0 3px;}
+  .rsu{font-size:.95rem;color:rgba(255,255,255,.7);}
+  .rg{display:inline-block;margin-top:12px;padding:6px 22px;border-radius:20px;font-weight:700;font-size:.88rem;}
+  .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+  .cb{background:white;border-radius:12px;padding:16px 12px;text-align:center;border:1.5px solid var(--border);}
+  .cb .cl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
+  .cb .cv{font-size:1.7rem;font-weight:700;}
+  .cb .ct{font-size:.77rem;color:var(--muted);}
+  .btp{display:inline-block;margin-top:14px;padding:9px 28px;border:2px solid var(--navy);border-radius:30px;background:transparent;color:var(--navy);font-family:'Sarabun',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s;}
+  .btp:hover{background:var(--navy);color:white;}
+
+  @media(max-width:600px){.fr,.qo,.cg{grid-template-columns:1fr;} .hd-in h1{font-size:1.25rem;}}
+  @media print{.bts,.btp,.pills{display:none;} body{background:white;} .qc{break-inside:avoid;box-shadow:none;}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <span class="tag">CH101 · Chemical Thermodynamics</span>
+    <h1>แบบทดสอบอุณหพลศาสตร์เชิงเคมี</h1>
+    <p>กฎข้อที่ 0, 1, 2 และ 3 · ความร้อน งาน พลังงาน เอนทัลปี เอนโทรปี</p>
+    <div class="pills">
+      <div class="pill"><span class="dot" style="background:var(--c1)"></span>ความเข้าใจ 4 ข้อ</div>
+      <div class="pill"><span class="dot" style="background:var(--c2)"></span>คำนวณ 6 ข้อ</div>
+      <div class="pill"><span class="dot" style="background:var(--c3)"></span>วิเคราะห์ 2 ข้อ</div>
+      <div class="pill"><span class="dot" style="background:var(--c4)"></span>นำไปใช้ 3 ข้อ</div>
+      <div class="pill"><span class="dot" style="background:var(--gold)"></span>รวม 15 ข้อ · 15 คะแนน</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="sc">
+  <h2>ข้อมูลนิสิต</h2>
+  <div class="fr">
+    <div class="fg"><label>ชื่อ–นามสกุล</label><input type="text" id="sName" placeholder="กรอกชื่อ–นามสกุล"></div>
+    <div class="fg"><label>รหัสประจำตัวนิสิต</label><input type="text" id="sId" placeholder="เช่น 67XXXXXXXX" maxlength="15"></div>
+  </div>
+</div>
+
+<form id="qf">
+
+<!-- ════════════════════════════
+     ส่วนที่ 1 : ความเข้าใจ Q1–4
+════════════════════════════ -->
+<div class="sh">
+  <span class="sb b1">💡 ความเข้าใจ</span>
+  <div class="sl"></div>
+  <span class="sc2">ข้อ 1–4 · 4 คะแนน</span>
+</div>
+
+<!-- Q1 -->
+<div class="qc" id="c1">
+  <div class="qh"><div class="qn n1" id="n1">1</div>
+  <div class="qt">กฎข้อที่หนึ่งของอุณหพลศาสตร์พูดถึงเรื่องอะไร และสรุปแนวคิดหลักได้ว่าอย่างไร?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q1" value="A"><span class="otr">A</span>ความร้อนไหลจากร้อนไปเย็นเสมอ ระบบจะเข้าสู่สมดุลในที่สุด</label>
+    <label class="ol"><input type="radio" name="q1" value="B"><span class="otr">B</span>พลังงานถูกสร้างหรือทำลายไม่ได้ แต่เปลี่ยนรูปได้เท่านั้น</label>
+    <label class="ol"><input type="radio" name="q1" value="C"><span class="otr">C</span>เอนโทรปีของจักรวาลเพิ่มขึ้นเสมอ กระบวนการเกิดเองในทิศทางเดียว</label>
+    <label class="ol"><input type="radio" name="q1" value="D"><span class="otr">D</span>ที่อุณหภูมิศูนย์สัมบูรณ์ เอนโทรปีของผลึกสมบูรณ์แบบมีค่าเป็นศูนย์</label>
+  </div>
+  <div class="fb fok" id="fc1">✔ ถูกต้อง — <strong>กฎข้อที่หนึ่ง</strong> คือ "การอนุรักษ์พลังงาน" พลังงานสร้างหรือทำลายไม่ได้ แต่เปลี่ยนรูปได้ สรุปด้วยสูตร ΔU = q + W</div>
+  <div class="fb fno" id="fw1">✘ ผิด — กฎข้อที่หนึ่งคือ <strong>การอนุรักษ์พลังงาน</strong> พลังงานเปลี่ยนรูปได้แต่สร้าง/ทำลายไม่ได้ → ตอบ B</div>
+</div>
+
+<!-- Q2 -->
+<div class="qc" id="c2">
+  <div class="qh"><div class="qn n1" id="n2">2</div>
+  <div class="qt">กฎข้อที่สองของอุณหพลศาสตร์บอกว่าอะไร เมื่อพูดถึงทิศทางที่กระบวนการจะเกิดขึ้นเองตามธรรมชาติ?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q2" value="A"><span class="otr">A</span>พลังงานรวมของจักรวาลคงที่เสมอ ไม่มีวันเพิ่มหรือลดลง</label>
+    <label class="ol"><input type="radio" name="q2" value="B"><span class="otr">B</span>ความร้อนสามารถไหลจากเย็นไปร้อนได้ ถ้ามีแรงกระทำจากภายนอกช่วย</label>
+    <label class="ol"><input type="radio" name="q2" value="C"><span class="otr">C</span>เอนโทรปีของจักรวาลมีแนวโน้มเพิ่มขึ้นเสมอ กระบวนการเกิดเองจะเพิ่มความยุ่งเหยิงรวม</label>
+    <label class="ol"><input type="radio" name="q2" value="D"><span class="otr">D</span>สสารและพลังงานแลกเปลี่ยนกันไม่ได้ระหว่างระบบกับสิ่งแวดล้อม</label>
+  </div>
+  <div class="fb fok" id="fc2">✔ ถูกต้อง — <strong>กฎข้อที่สอง</strong>: ΔS<sub>universe</sub> ≥ 0 เสมอ กระบวนการที่เกิดเองตามธรรมชาติจะทำให้ความยุ่งเหยิงรวมของจักรวาลเพิ่มขึ้น</div>
+  <div class="fb fno" id="fw2">✘ ผิด — กฎข้อที่สองคือ <strong>เอนโทรปีรวมของจักรวาลเพิ่มขึ้นเสมอ</strong> สำหรับกระบวนการที่เกิดเองได้ → ตอบ C</div>
+</div>
+
+<!-- Q3 -->
+<div class="qc" id="c3">
+  <div class="qh"><div class="qn n1" id="n3">3</div>
+  <div class="qt">กฎข้อที่สามของอุณหพลศาสตร์กล่าวถึงเรื่องอะไร และมีประโยชน์อย่างไรในทางปฏิบัติ?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q3" value="A"><span class="otr">A</span>ที่ 0°C เอนโทรปีของสารทุกชนิดมีค่าเป็นศูนย์ ใช้อ้างอิงการคำนวณ</label>
+    <label class="ol"><input type="radio" name="q3" value="B"><span class="otr">B</span>ที่ศูนย์สัมบูรณ์ (0 K) เอนโทรปีของผลึกสมบูรณ์แบบ = 0 ทำให้คำนวณค่า S สัมบูรณ์ได้</label>
+    <label class="ol"><input type="radio" name="q3" value="C"><span class="otr">C</span>ที่ศูนย์สัมบูรณ์ เอนทัลปีของระบบโดดเดี่ยวมีค่าเป็นศูนย์เสมอ</label>
+    <label class="ol"><input type="radio" name="q3" value="D"><span class="otr">D</span>พลังงานอิสระกิบส์ต้องมีค่าเป็นลบเสมอที่ศูนย์สัมบูรณ์</label>
+  </div>
+  <div class="fb fok" id="fc3">✔ ถูกต้อง — <strong>กฎข้อที่สาม</strong>: S = 0 สำหรับผลึกสมบูรณ์แบบที่ 0 K ทำให้มีจุดอ้างอิงสำหรับคำนวณ S สัมบูรณ์ (absolute entropy) ของสารทุกชนิดได้</div>
+  <div class="fb fno" id="fw3">✘ ผิด — กฎข้อที่สาม: เอนโทรปีของ<strong>ผลึกสมบูรณ์แบบที่ 0 K = 0</strong> (ไม่ใช่ 0°C) เป็นจุดอ้างอิงคำนวณ S สัมบูรณ์ → ตอบ B</div>
+</div>
+
+<!-- Q4 -->
+<div class="qc" id="c4">
+  <div class="qh"><div class="qn n1" id="n4">4</div>
+  <div class="qt">เอนทัลปี (H) ต่างจากพลังงานภายใน (U) อย่างไร และใช้เงื่อนไขอะไรเป็นหลัก?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q4" value="A"><span class="otr">A</span>H = U − PV ใช้ที่ปริมาตรคงที่ วัดได้จาก bomb calorimeter</label>
+    <label class="ol"><input type="radio" name="q4" value="B"><span class="otr">B</span>H = U + PV ใช้ที่ความดันคงที่ เป็นค่าความร้อนที่วัดได้ในห้องแล็บทั่วไป</label>
+    <label class="ol"><input type="radio" name="q4" value="C"><span class="otr">C</span>H = U × T ใช้ที่อุณหภูมิคงที่ เหมาะกับกระบวนการ isothermal</label>
+    <label class="ol"><input type="radio" name="q4" value="D"><span class="otr">D</span>H = U / P ใช้ที่ความดันสูง วัดได้จาก coffee-cup calorimeter เท่านั้น</label>
+  </div>
+  <div class="fb fok" id="fc4">✔ ถูกต้อง — <strong>H = U + PV</strong> ใช้ที่ความดันคงที่ (เงื่อนไขในห้องแล็บทั่วไป) ΔH = q<sub>p</sub> วัดได้โดยตรงจาก coffee-cup calorimeter</div>
+  <div class="fb fno" id="fw4">✘ ผิด — H = U + PV และใช้ที่<strong>ความดันคงที่</strong> ΔH = q<sub>p</sub> → ตอบ B</div>
+</div>
+
+
+<!-- ════════════════════════════
+     ส่วนที่ 2 : การคำนวณ Q5–10
+════════════════════════════ -->
+<div class="sh">
+  <span class="sb b2">🔢 การคำนวณ</span>
+  <div class="sl"></div>
+  <span class="sc2">ข้อ 5–10 · 6 คะแนน</span>
+</div>
+
+<!-- Q5 -->
+<div class="qc" id="c5">
+  <div class="qh"><div class="qn n2" id="n5">5</div>
+  <div class="qt">น้ำ 200 g อุณหภูมิสูงขึ้นจาก 25°C เป็น 45°C ต้องให้ความร้อนแก่น้ำเท่าไหร่?<br><span style="font-size:.82rem;color:var(--muted)">(ความจุความร้อนจำเพาะน้ำ = 4.184 J g⁻¹ °C⁻¹)</span></div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q5" value="A"><span class="otr">A</span>8,368 J</label>
+    <label class="ol"><input type="radio" name="q5" value="B"><span class="otr">B</span>16,736 J</label>
+    <label class="ol"><input type="radio" name="q5" value="C"><span class="otr">C</span>4,184 J</label>
+    <label class="ol"><input type="radio" name="q5" value="D"><span class="otr">D</span>41,840 J</label>
+  </div>
+  <div class="fb fok" id="fc5">✔ ถูกต้อง — q = msΔT = 200 × 4.184 × (45−25) = 200 × 4.184 × 20 = <strong>16,736 J</strong></div>
+  <div class="fb fno" id="fw5">✘ ผิด — q = msΔT = 200 × 4.184 × 20 = <strong>16,736 J</strong> → ตอบ B</div>
+</div>
+
+<!-- Q6 -->
+<div class="qc" id="c6">
+  <div class="qh"><div class="qn n2" id="n6">6</div>
+  <div class="qt">แก๊สในกระบอกสูบขยายตัวจาก 2 L เป็น 5 L โดยมีความดันภายนอกคงที่ที่ 1.5 atm แก๊สทำงานให้สิ่งแวดล้อมเท่าไหร่? (1 L·atm = 101.3 J)</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q6" value="A"><span class="otr">A</span>+455.9 J</label>
+    <label class="ol"><input type="radio" name="q6" value="B"><span class="otr">B</span>−455.9 J</label>
+    <label class="ol"><input type="radio" name="q6" value="C"><span class="otr">C</span>+303.9 J</label>
+    <label class="ol"><input type="radio" name="q6" value="D"><span class="otr">D</span>−303.9 J</label>
+  </div>
+  <div class="fb fok" id="fc6">✔ ถูกต้อง — W = −P<sub>ext</sub>ΔV = −1.5 × (5−2) = −4.5 L·atm = −4.5 × 101.3 = <strong>−455.9 J</strong> (ระบบขยายตัว = ทำงานออก W ลบ)</div>
+  <div class="fb fno" id="fw6">✘ ผิด — W = −P<sub>ext</sub>ΔV = −1.5 × 3 × 101.3 = <strong>−455.9 J</strong> ระบบทำงานให้สิ่งแวดล้อม W จึงเป็นลบ → ตอบ B</div>
+</div>
+
+<!-- Q7 -->
+<div class="qc" id="c7">
+  <div class="qh"><div class="qn n2" id="n7">7</div>
+  <div class="qt">ระบบได้รับความร้อน 800 J จากสิ่งแวดล้อม และสิ่งแวดล้อมทำงานใส่ระบบ 200 J พลังงานภายใน (ΔU) ของระบบเปลี่ยนไปเท่าไหร่?</div></div>
+  <div class="qf">ΔU = q + W</div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q7" value="A"><span class="otr">A</span>+600 J</label>
+    <label class="ol"><input type="radio" name="q7" value="B"><span class="otr">B</span>+1,000 J</label>
+    <label class="ol"><input type="radio" name="q7" value="C"><span class="otr">C</span>−600 J</label>
+    <label class="ol"><input type="radio" name="q7" value="D"><span class="otr">D</span>−1,000 J</label>
+  </div>
+  <div class="fb fok" id="fc7">✔ ถูกต้อง — q = +800 J (รับความร้อน), W = +200 J (ถูกทำงานใส่) → ΔU = 800 + 200 = <strong>+1,000 J</strong></div>
+  <div class="fb fno" id="fw7">✘ ผิด — q = +800 J, W = +200 J → ΔU = 800 + 200 = <strong>+1,000 J</strong> → ตอบ B</div>
+</div>
+
+<!-- Q8 -->
+<div class="qc" id="c8">
+  <div class="qh"><div class="qn n2" id="n8">8</div>
+  <div class="qt">จงหา ΔH°<sub>rxn</sub> ของปฏิกิริยาการสังเคราะห์แอมโมเนีย</div></div>
+  <div class="qf">N₂(g) + 3H₂(g) → 2NH₃(g)<br>ΔHf°(NH₃, g) = −46.19 kJ/mol &nbsp;|&nbsp; ΔHf°(N₂, g) = 0 &nbsp;|&nbsp; ΔHf°(H₂, g) = 0</div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q8" value="A"><span class="otr">A</span>−46.19 kJ</label>
+    <label class="ol"><input type="radio" name="q8" value="B"><span class="otr">B</span>+92.38 kJ</label>
+    <label class="ol"><input type="radio" name="q8" value="C"><span class="otr">C</span>−92.38 kJ</label>
+    <label class="ol"><input type="radio" name="q8" value="D"><span class="otr">D</span>+46.19 kJ</label>
+  </div>
+  <div class="fb fok" id="fc8">✔ ถูกต้อง — ΔH° = Σn·ΔHf°(products) − Σm·ΔHf°(reactants) = 2×(−46.19) − 0 = <strong>−92.38 kJ</strong></div>
+  <div class="fb fno" id="fw8">✘ ผิด — ΔH° = 2×(−46.19) − [0+0] = <strong>−92.38 kJ</strong> → ตอบ C</div>
+</div>
+
+<!-- Q9 -->
+<div class="qc" id="c9">
+  <div class="qh"><div class="qn n2" id="n9">9</div>
+  <div class="qt">เผา CH₄ 1 mol ได้ CO₂(g) และ H₂O(l) โดย ΔHc° = −890 kJ/mol ถ้าเผา CH₄ 0.5 mol จะได้ความร้อนออกมาเท่าไหร่?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q9" value="A"><span class="otr">A</span>+890 kJ</label>
+    <label class="ol"><input type="radio" name="q9" value="B"><span class="otr">B</span>−890 kJ</label>
+    <label class="ol"><input type="radio" name="q9" value="C"><span class="otr">C</span>+445 kJ</label>
+    <label class="ol"><input type="radio" name="q9" value="D"><span class="otr">D</span>−445 kJ</label>
+  </div>
+  <div class="fb fok" id="fc9">✔ ถูกต้อง — ΔH ∝ จำนวน mol → 0.5 × (−890) = <strong>−445 kJ</strong> ยังคงเป็นลบเพราะเป็นปฏิกิริยาคายความร้อน</div>
+  <div class="fb fno" id="fw9">✘ ผิด — คูณตามสัดส่วน mol: 0.5 × (−890) = <strong>−445 kJ</strong> → ตอบ D</div>
+</div>
+
+<!-- Q10 -->
+<div class="qc" id="c10">
+  <div class="qh"><div class="qn n2" id="n10">10</div>
+  <div class="qt">ทดลอง coffee-cup calorimetry ผสมสารละลาย 100 mL (ρ = 1.00 g/mL) อุณหภูมิสูงขึ้น 4°C ค่าคงที่แคลอริมิเตอร์ = 40 J/°C ปริมาณความร้อนของปฏิกิริยา q<sub>rxn</sub> มีค่าเท่าไหร่? (s = 4.18 J g⁻¹°C⁻¹)</div></div>
+  <div class="qf">q<sub>rxn</sub> = −(q<sub>water</sub> + q<sub>cal</sub>)</div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q10" value="A"><span class="otr">A</span>+1,832 J</label>
+    <label class="ol"><input type="radio" name="q10" value="B"><span class="otr">B</span>−1,832 J</label>
+    <label class="ol"><input type="radio" name="q10" value="C"><span class="otr">C</span>+1,672 J</label>
+    <label class="ol"><input type="radio" name="q10" value="D"><span class="otr">D</span>−1,672 J</label>
+  </div>
+  <div class="fb fok" id="fc10">✔ ถูกต้อง — q<sub>water</sub> = 100×4.18×4 = 1,672 J &nbsp;|&nbsp; q<sub>cal</sub> = 40×4 = 160 J &nbsp;|&nbsp; q<sub>rxn</sub> = −(1,672+160) = <strong>−1,832 J</strong></div>
+  <div class="fb fno" id="fw10">✘ ผิด — q<sub>water</sub>=1,672 J, q<sub>cal</sub>=160 J → q<sub>rxn</sub> = −(1,672+160) = <strong>−1,832 J</strong> → ตอบ B</div>
+</div>
+
+
+<!-- ════════════════════════════
+     ส่วนที่ 3 : วิเคราะห์ Q11–12
+════════════════════════════ -->
+<div class="sh">
+  <span class="sb b3">🔍 วิเคราะห์</span>
+  <div class="sl"></div>
+  <span class="sc2">ข้อ 11–12 · 2 คะแนน</span>
+</div>
+
+<!-- Q11 -->
+<div class="qc" id="c11">
+  <div class="qh"><div class="qn n3" id="n11">11</div>
+  <div class="qt"><strong>ข้อใดไม่ถูกต้อง</strong> เกี่ยวกับกฎของอุณหพลศาสตร์ข้อที่หนึ่ง สอง และสาม?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q11" value="A"><span class="otr">A</span>กฎข้อที่หนึ่ง: ΔU ของจักรวาลคงที่เสมอ สร้างหรือทำลายพลังงานไม่ได้</label>
+    <label class="ol"><input type="radio" name="q11" value="B"><span class="otr">B</span>กฎข้อที่สอง: เอนโทรปีของจักรวาลลดลงได้ในบางกระบวนการที่เกิดเองตามธรรมชาติ</label>
+    <label class="ol"><input type="radio" name="q11" value="C"><span class="otr">C</span>กฎข้อที่สาม: เอนโทรปีของผลึกสมบูรณ์แบบที่ศูนย์สัมบูรณ์มีค่าเป็นศูนย์</label>
+    <label class="ol"><input type="radio" name="q11" value="D"><span class="otr">D</span>กฎข้อที่สอง: ไม่มีเครื่องจักรความร้อนใดที่มีประสิทธิภาพ 100% ได้ในโลกจริง</label>
+  </div>
+  <div class="fb fok" id="fc11">✔ ถูกต้อง — ข้อ B <strong>ไม่ถูกต้อง</strong>: กฎข้อที่สองระบุว่า ΔS<sub>universe</sub> ≥ 0 เสมอ สำหรับกระบวนการเกิดเองตามธรรมชาติ จะไม่มีวันทำให้ S<sub>universe</sub> ลดลงได้</div>
+  <div class="fb fno" id="fw11">✘ ผิด — ข้อที่<strong>ไม่ถูกต้อง</strong>คือ B เพราะ ΔS<sub>universe</sub> ≥ 0 เสมอ ไม่มีกระบวนการเกิดเองที่ทำให้ S<sub>universe</sub> ลดลง → ตอบ B</div>
+</div>
+
+<!-- Q12 -->
+<div class="qc" id="c12">
+  <div class="qh"><div class="qn n3" id="n12">12</div>
+  <div class="qt"><strong>ข้อใดถูกต้อง</strong> เกี่ยวกับบทบาทของกฎทั้งสี่ข้อของอุณหพลศาสตร์?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q12" value="A"><span class="otr">A</span>กฎข้อที่ศูนย์อธิบายการอนุรักษ์พลังงาน กฎข้อที่หนึ่งอธิบายทิศทางของกระบวนการ</label>
+    <label class="ol"><input type="radio" name="q12" value="B"><span class="otr">B</span>กฎ 1 บอกว่า "ทำได้" (พลังงานเท่าเดิม) กฎ 2 บอกว่า "ทำได้แต่มี loss เสมอ" กฎ 3 ให้จุดอ้างอิง S = 0</label>
+    <label class="ol"><input type="radio" name="q12" value="C"><span class="otr">C</span>กฎทั้งสี่ข้อล้วนเกี่ยวข้องกับเอนโทรปีเป็นหลักทั้งหมด</label>
+    <label class="ol"><input type="radio" name="q12" value="D"><span class="otr">D</span>กฎข้อที่สองสำคัญกว่ากฎข้อที่หนึ่ง เพราะอธิบายการอนุรักษ์พลังงานได้ครอบคลุมกว่า</label>
+  </div>
+  <div class="fb fok" id="fc12">✔ ถูกต้อง — สรุปได้ดีที่สุด: <strong>กฎ 0</strong> = สมดุลความร้อน | <strong>กฎ 1</strong> = พลังงานคงที่ | <strong>กฎ 2</strong> = มีข้อจำกัดและ loss | <strong>กฎ 3</strong> = S = 0 ที่ 0 K เป็นจุดอ้างอิง</div>
+  <div class="fb fno" id="fw12">✘ ผิด — ข้อ B สรุปบทบาทของกฎแต่ละข้อได้ถูกต้องและครอบคลุมที่สุด → ตอบ B</div>
+</div>
+
+
+<!-- ════════════════════════════
+     ส่วนที่ 4 : นำไปใช้ Q13–15
+════════════════════════════ -->
+<div class="sh">
+  <span class="sb b4">🔧 การนำไปใช้</span>
+  <div class="sl"></div>
+  <span class="sc2">ข้อ 13–15 · 3 คะแนน</span>
+</div>
+
+<!-- Q13 -->
+<div class="qc" id="c13">
+  <div class="qh"><div class="qn n4" id="n13">13</div>
+  <div class="qt">น้ำแข็งละลายในแก้วที่อุณหภูมิห้อง โดยกำหนดให้น้ำแข็งเป็นระบบ กระบวนการนี้จัดเป็นประเภทใด และ ΔH มีเครื่องหมายอย่างไร?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q13" value="A"><span class="otr">A</span>Exothermic, ΔH &lt; 0</label>
+    <label class="ol"><input type="radio" name="q13" value="B"><span class="otr">B</span>Endothermic, ΔH &gt; 0</label>
+    <label class="ol"><input type="radio" name="q13" value="C"><span class="otr">C</span>Exothermic, ΔH &gt; 0</label>
+    <label class="ol"><input type="radio" name="q13" value="D"><span class="otr">D</span>Endothermic, ΔH &lt; 0</label>
+  </div>
+  <div class="fb fok" id="fc13">✔ ถูกต้อง — น้ำแข็งดูดความร้อนจากสิ่งแวดล้อมเพื่อละลาย = ระบบรับพลังงาน = <strong>Endothermic</strong>, ΔH &gt; 0</div>
+  <div class="fb fno" id="fw13">✘ ผิด — ดูดความร้อนจากสิ่งแวดล้อม = <strong>Endothermic</strong>, ΔH &gt; 0 → ตอบ B</div>
+</div>
+
+<!-- Q14 -->
+<div class="qc" id="c14">
+  <div class="qh"><div class="qn n4" id="n14">14</div>
+  <div class="qt">เครื่องยนต์ความร้อน (heat engine) ไม่สามารถเปลี่ยนความร้อนเป็นงานได้ 100% กฎข้อใดของอุณหพลศาสตร์อธิบายข้อจำกัดนี้?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q14" value="A"><span class="otr">A</span>กฎข้อที่ศูนย์ เพราะระบบต้องอยู่ในสมดุลความร้อนก่อนจึงจะทำงานได้</label>
+    <label class="ol"><input type="radio" name="q14" value="B"><span class="otr">B</span>กฎข้อที่หนึ่ง เพราะพลังงานสูญหายระหว่างการแปลงรูป</label>
+    <label class="ol"><input type="radio" name="q14" value="C"><span class="otr">C</span>กฎข้อที่สอง เพราะ S<sub>universe</sub> ต้องเพิ่มขึ้น พลังงานส่วนหนึ่งจึงต้องกระจายออกสู่สิ่งแวดล้อมเสมอ</label>
+    <label class="ol"><input type="radio" name="q14" value="D"><span class="otr">D</span>กฎข้อที่สาม เพราะที่ศูนย์สัมบูรณ์เครื่องยนต์จะหยุดทำงานเอง</label>
+  </div>
+  <div class="fb fok" id="fc14">✔ ถูกต้อง — <strong>กฎข้อที่สอง</strong>: S<sub>universe</sub> ต้องเพิ่มขึ้น ดังนั้นพลังงานส่วนหนึ่งต้องกระจายออกสู่สิ่งแวดล้อมเสมอ ทำให้ประสิทธิภาพ &lt; 100% เสมอ</div>
+  <div class="fb fno" id="fw14">✘ ผิด — <strong>กฎข้อที่สอง</strong>เป็นผู้จำกัดประสิทธิภาพเครื่องยนต์ความร้อน ไม่ใช่กฎข้ออื่น → ตอบ C</div>
+</div>
+
+<!-- Q15 -->
+<div class="qc" id="c15">
+  <div class="qh"><div class="qn n4" id="n15">15</div>
+  <div class="qt">นำแท่งเหล็กร้อน 200°C ใส่ลงในน้ำเย็น 20°C ในระบบโดดเดี่ยว (isolated system) กระบวนการใดจะเกิดขึ้นเองตามธรรมชาติ และอธิบายได้ด้วยกฎข้อใด?</div></div>
+  <div class="qo">
+    <label class="ol"><input type="radio" name="q15" value="A"><span class="otr">A</span>น้ำเย็นลงอีก เหล็กร้อนขึ้นอีก — อธิบายด้วยกฎข้อที่หนึ่ง</label>
+    <label class="ol"><input type="radio" name="q15" value="B"><span class="otr">B</span>ความร้อนถ่ายจากเหล็กไปน้ำ จนอุณหภูมิเท่ากัน — อธิบายด้วยกฎข้อที่ศูนย์และข้อที่สอง</label>
+    <label class="ol"><input type="radio" name="q15" value="C"><span class="otr">C</span>ไม่มีการเปลี่ยนแปลงเพราะระบบโดดเดี่ยว — อธิบายด้วยกฎข้อที่หนึ่ง</label>
+    <label class="ol"><input type="radio" name="q15" value="D"><span class="otr">D</span>ความร้อนถ่ายจากน้ำไปเหล็ก ทำให้เหล็กร้อนขึ้น — อธิบายด้วยกฎข้อที่สาม</label>
+  </div>
+  <div class="fb fok" id="fc15">✔ ถูกต้อง — <strong>กฎข้อที่ศูนย์</strong>: ระบบเข้าสู่สมดุลความร้อน (T เท่ากัน) | <strong>กฎข้อที่สอง</strong>: ความร้อนไหลจากร้อนไปเย็นเพราะ S<sub>universe</sub> เพิ่มขึ้น กระบวนการย้อนกลับไม่เกิดเองได้</div>
+  <div class="fb fno" id="fw15">✘ ผิด — ความร้อนไหลจากเหล็กร้อน → น้ำเย็น จนอุณหภูมิเท่ากัน ตรงกับ<strong>กฎข้อที่ศูนย์</strong> (สมดุลความร้อน) และ<strong>กฎข้อที่สอง</strong> (S<sub>universe</sub> เพิ่ม) → ตอบ B</div>
+</div>
+
+<!-- SUBMIT -->
+<div class="sw">
+  <button type="button" class="bts" id="btnSub" onclick="submitQuiz()">ส่งคำตอบ &amp; ดูคะแนน</button>
+</div>
+</form>
+
+<!-- RESULTS -->
+<div id="res">
+  <div class="rb">
+    <div class="rn" id="rname"></div>
+    <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:8px" id="rid"></div>
+    <div class="rs" id="rscore"></div>
+    <div class="rsu">คะแนนเต็ม 15 คะแนน</div>
+    <div class="rg" id="rgrade"></div>
+  </div>
+  <div class="cg">
+    <div class="cb"><div class="cl" style="color:var(--c1)">ความเข้าใจ</div><div class="cv" style="color:var(--c1)" id="rc1">—</div><div class="ct">/ 4 คะแนน</div></div>
+    <div class="cb"><div class="cl" style="color:var(--c2)">การคำนวณ</div><div class="cv" style="color:var(--c2)" id="rc2">—</div><div class="ct">/ 6 คะแนน</div></div>
+    <div class="cb"><div class="cl" style="color:var(--c3)">วิเคราะห์</div><div class="cv" style="color:var(--c3)" id="rc3">—</div><div class="ct">/ 2 คะแนน</div></div>
+    <div class="cb"><div class="cl" style="color:var(--c4)">นำไปใช้</div><div class="cv" style="color:var(--c4)" id="rc4">—</div><div class="ct">/ 3 คะแนน</div></div>
+  </div>
+  <div style="text-align:center;margin-bottom:8px">
+    <button class="btp" onclick="window.print()">🖨 พิมพ์ผลลัพธ์</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const ANS={
+  q1:'B', q2:'C', q3:'B', q4:'B',
+  q5:'B', q6:'B', q7:'B', q8:'C', q9:'D', q10:'B',
+  q11:'B', q12:'B',
+  q13:'B', q14:'C', q15:'B'
+};
+const CAT={ c1:[1,2,3,4], c2:[5,6,7,8,9,10], c3:[11,12], c4:[13,14,15] };
+
+function submitQuiz(){
+  const name=document.getElementById('sName').value.trim();
+  const sid=document.getElementById('sId').value.trim();
+  if(!name||!sid){alert('กรุณากรอกชื่อและรหัสนิสิตก่อนส่งคำตอบ');return;}
+  const miss=[];
+  for(let i=1;i<=15;i++) if(!document.querySelector(`input[name="q${i}"]:checked`)) miss.push(i);
+  if(miss.length){alert('ยังไม่ได้ตอบข้อ: '+miss.join(', '));return;}
+
+  let tot=0, sc=[0,0,0,0];
+  for(let i=1;i<=15;i++){
+    const sel=document.querySelector(`input[name="q${i}"]:checked`).value;
+    const ok=ANS[`q${i}`];
+    const card=document.getElementById(`c${i}`);
+    card.querySelectorAll('.ol').forEach(l=>{
+      const v=l.querySelector('input').value;
+      if(v===ok) l.classList.add('hc');
+      if(v===sel&&sel!==ok) l.classList.add('hw');
+    });
+    card.querySelectorAll('input[type="radio"]').forEach(r=>r.disabled=true);
+    if(sel===ok){
+      tot++; card.classList.add('wc');
+      document.getElementById(`fc${i}`).style.display='block';
+      if(CAT.c1.includes(i)) sc[0]++;
+      else if(CAT.c2.includes(i)) sc[1]++;
+      else if(CAT.c3.includes(i)) sc[2]++;
+      else sc[3]++;
+    } else {
+      card.classList.add('ww');
+      document.getElementById(`fw${i}`).style.display='block';
+    }
+  }
+  const pct=(tot/15)*100;
+  let grade,gc;
+  if(pct>=80){grade='🏆 ยอดเยี่ยม';gc='#f0d060';}
+  else if(pct>=70){grade='✅ ดี';gc='#7edcb0';}
+  else if(pct>=60){grade='📘 พอใช้';gc='#7ec8e8';}
+  else{grade='📖 ควรทบทวน';gc='#f0a0a0';}
+
+  document.getElementById('rname').textContent=name;
+  document.getElementById('rid').textContent='รหัสนิสิต: '+sid;
+  document.getElementById('rscore').textContent=tot;
+  const g=document.getElementById('rgrade'); g.textContent=grade; g.style.background=gc; g.style.color='#0d2137';
+  ['rc1','rc2','rc3','rc4'].forEach((id,i)=>document.getElementById(id).textContent=sc[i]);
+
+  const resEl=document.getElementById('res'); resEl.style.display='block';
+  document.getElementById('btnSub').textContent='✓ ส่งแล้ว';
+  document.getElementById('btnSub').disabled=true;
+  resEl.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
